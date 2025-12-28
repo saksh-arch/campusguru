@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Campus Guru – College Assistant</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #0f0f12, #1a1a2e);
+  color: #fff;
+  height: 100vh;
+  display: flex;
+}
+
+/* ---------- LOGIN ---------- */
+.login-screen {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #0f0f12, #1a1a2e);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-card {
+  background: #1f1f2e;
+  padding: 40px;
+  border-radius: 16px;
+  text-align: center;
+  width: 320px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+.login-card h1 { margin-bottom: 10px; }
+.login-card p { color: #aaa; margin-bottom: 20px; }
+
+.login-card input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  margin-bottom: 16px;
+}
+
+.login-card button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  background: #3b82f6;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+/* ---------- SIDEBAR ---------- */
+.sidebar {
+  width: 240px;
+  background: #161625;
+  padding: 20px;
+}
+
+.sidebar h2 {
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.sidebar h3 {
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: #aaa;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar li {
+  padding: 10px;
+  margin-bottom: 8px;
+  background: #1f1f2e;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.sidebar li:hover {
+  background: #3b82f6;
+}
+
+/* ---------- CHAT ---------- */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  padding: 16px;
+  background: #161625;
+}
+
+.chat-box {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.bubble {
+  padding: 14px;
+  border-radius: 14px;
+  margin-bottom: 12px;
+  max-width: 70%;
+}
+
+.user {
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  margin-left: auto;
+}
+
+.bot {
+  background: #2d2f38;
+  border-left: 4px solid #3b82f6;
+}
+
+/* ---------- INPUT ---------- */
+.input-area {
+  padding: 16px;
+  background: #161625;
+  display: flex;
+}
+
+.input-area input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+}
+
+.input-area button {
+  margin-left: 10px;
+  padding: 12px 18px;
+  border-radius: 8px;
+  border: none;
+  background: #3b82f6;
+  color: white;
+  cursor: pointer;
+}
+
+.hidden { display: none; }
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen" class="login-screen">
+  <div class="login-card">
+    <h1>Campus Guru</h1>
+    <p>Your AI College Assistant</p>
+    <input id="username" placeholder="Enter your name">
+    <button onclick="login()">Continue</button>
+  </div>
+</div>
+
+<!-- SIDEBAR -->
+<div id="sidebar" class="sidebar hidden">
+  <h2>Campus Guru</h2>
+  <h3>Departments</h3>
+  <ul>
+    <li onclick="quickAsk('Tell me about CSE department')">CSE</li>
+    <li onclick="quickAsk('Tell me about Mechanical department')">Mechanical</li>
+    <li onclick="quickAsk('Tell me about Civil department')">Civil</li>
+    <li onclick="quickAsk('Tell me about Electrical department')">Electrical</li>
+  </ul>
+
+  <h3>Quick Queries</h3>
+  <ul>
+    <li onclick="quickAsk('Tell me about admission process')">Admissions</li>
+    <li onclick="quickAsk('How are exams conducted?')">Exams</li>
+    <li onclick="quickAsk('What facilities are available?')">Facilities</li>
+  </ul>
+</div>
+
+<!-- MAIN CHAT -->
+<div id="mainUI" class="main hidden">
+  <div class="header">Campus Guru – College Assistant</div>
+  <div id="chatBox" class="chat-box"></div>
+
+  <div class="input-area">
+    <input id="msgInput" placeholder="Ask anything about your college..." onkeypress="handleKeyPress(event)">
+    <button onclick="sendChat()">Send</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
